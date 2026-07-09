@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | GlowStay</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Backdrop Ambient Blobs -->
+    <div class="blob blob-indigo"></div>
+    <div class="blob blob-violet"></div>
+
+    <!-- Navigation Header -->
+    <header class="app-header">
+        <div class="nav-container">
+            <a href="index.html" class="logo-area">
+                <i class="fas fa-paper-plane logo-icon"></i>
+                <span class="logo-text">GlowStay</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="hotels.html" class="nav-link">Hotels</a>
+                <a href="rooms.html" class="nav-link">Rooms</a>
+                <a href="dashboard.html" class="nav-link">Admin Dashboard</a>
+            </nav>
+            <div id="db-mode-badge" class="status-badge">
+                <span class="status-dot"></span>Checking...
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Body -->
+    <main class="app-body">
+        
+        <div class="page-title-section">
+            <h1>Admin Console</h1>
+            <p>Manage hotel listings, room allocations, guest files, bookings, and payment audits</p>
+        </div>
+
+        <!-- Dashboard Stat Overview -->
+        <section class="glass-panel mb-4" style="padding: 1.5rem 2rem;">
+            <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); margin: 0;">
+                <div class="stat-card" style="padding: 1rem;">
+                    <div class="stat-number" id="dash-hotels-count">-</div>
+                    <div class="stat-label">Total Hotels</div>
+                </div>
+                <div class="stat-card" style="padding: 1rem;">
+                    <div class="stat-number" id="dash-rooms-count">-</div>
+                    <div class="stat-label">Rooms Registered</div>
+                </div>
+                <div class="stat-card" style="padding: 1rem;">
+                    <div class="stat-number" id="dash-bookings-count">-</div>
+                    <div class="stat-label">All Bookings</div>
+                </div>
+                <div class="stat-card" style="padding: 1rem;">
+                    <div class="stat-number" id="dash-payments-count">-</div>
+                    <div class="stat-label">Payments Filed</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Layout -->
+        <div class="dashboard-layout">
+            
+            <!-- Sidebar -->
+            <aside class="dashboard-sidebar">
+                <button class="dashboard-tab-btn active" data-tab="hotels">
+                    <i class="fas fa-hotel"></i> Hotels Manager
+                </button>
+                <button class="dashboard-tab-btn" data-tab="rooms">
+                    <i class="fas fa-bed"></i> Rooms Manager
+                </button>
+                <button class="dashboard-tab-btn" data-tab="customers">
+                    <i class="fas fa-users"></i> Guests / Customers
+                </button>
+                <button class="dashboard-tab-btn" data-tab="bookings">
+                    <i class="fas fa-file-invoice"></i> Bookings Ledger
+                </button>
+                <button class="dashboard-tab-btn" data-tab="payments">
+                    <i class="fas fa-credit-card"></i> Payments Audit
+                </button>
+            </aside>
+
+            <!-- Main Panel -->
+            <section class="glass-panel" style="padding: 2rem;">
+                
+                <!-- 1. HOTELS MANAGER TAB -->
+                <div class="tab-content active" id="tab-hotels">
+                    <div class="table-controls">
+                        <div class="table-search">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="hotels-search-input" class="input-field" placeholder="Search hotels...">
+                        </div>
+                        <button class="btn btn-primary" onclick="openAddModal('modal-add-hotel')">
+                            <i class="fas fa-plus"></i> Add Hotel
+                        </button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Hotel Name</th>
+                                    <th>Location</th>
+                                    <th>City</th>
+                                    <th>Rating</th>
+                                    <th>Contact</th>
+                                    <th>Email</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="hotels-table-body">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 2. ROOMS MANAGER TAB -->
+                <div class="tab-content" id="tab-rooms">
+                    <div class="table-controls">
+                        <div class="table-search">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="rooms-search-input" class="input-field" placeholder="Search rooms...">
+                        </div>
+                        <button class="btn btn-primary" onclick="openAddModal('modal-add-room')">
+                            <i class="fas fa-plus"></i> Add Room
+                        </button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Hotel</th>
+                                    <th>Room Num</th>
+                                    <th>Category</th>
+                                    <th>Price / Night</th>
+                                    <th>Capacity</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rooms-table-body">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 3. CUSTOMERS MANAGER TAB -->
+                <div class="tab-content" id="tab-customers">
+                    <div class="table-controls">
+                        <div class="table-search">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="customers-search-input" class="input-field" placeholder="Search guests...">
+                        </div>
+                        <button class="btn btn-primary" onclick="openAddModal('modal-add-customer')">
+                            <i class="fas fa-user-plus"></i> Register Guest
+                        </button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Guest Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>City</th>
+                                    <th>Address</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customers-table-body">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 4. BOOKINGS LEDGER TAB -->
+                <div class="tab-content" id="tab-bookings">
+                    <div class="table-controls">
+                        <div class="table-search">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="bookings-search-input" class="input-field" placeholder="Search bookings...">
+                        </div>
+                        <button class="btn btn-primary" onclick="openAddModal('modal-add-booking')">
+                            <i class="fas fa-plus"></i> Create Booking
+                        </button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Guest Name</th>
+                                    <th>Hotel Name</th>
+                                    <th>Room</th>
+                                    <th>Check-in</th>
+                                    <th>Check-out</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookings-table-body">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 5. PAYMENTS AUDIT TAB -->
+                <div class="tab-content" id="tab-payments">
+                    <div class="table-controls">
+                        <div class="table-search">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="payments-search-input" class="input-field" placeholder="Search payments...">
+                        </div>
+                        <button class="btn btn-primary" onclick="openAddModal('modal-add-payment')">
+                            <i class="fas fa-plus"></i> File Payment
+                        </button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Payment ID</th>
+                                    <th>Booking Ref</th>
+                                    <th>Guest Name</th>
+                                    <th>Amount Paid</th>
+                                    <th>Method</th>
+                                    <th>Result Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="payments-table-body">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+
+    </main>
+
+    <!-- ==========================================
+         MODALS INVENTORY (FOR ADD / EDIT CRUDs)
+         ========================================== -->
+
+    <!-- Add Hotel Modal -->
+    <div class="modal-overlay" id="modal-add-hotel">
+        <div class="modal-card">
+            <div class="modal-header">
+                <span class="modal-title">Add Hotel</span>
+                <button class="modal-close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="add-hotel-form">
+                <div class="form-group">
+                    <label for="add-hotel-name">Hotel Name</label>
+                    <input type="text" id="add-hotel-name" class="input-field" required>
+                </div>
+                <div class="form-group">
+                    <label for="add-hotel-location">Location Address</label>
+                    <input type="text" id="add-hotel-location" class="input-field" required>
+                </div>
+                <div class="form-group">
+                    <label for="add-hotel-city">City</label>
+                    <input type="text" id="add-hotel-city" class="input-field" required>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="add-hotel-rating">Rating (0-5)</label>
+                        <input type="number" id="add-hotel-rating" class="input-field" min="0" max="5" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="add-hotel-contact">Contact Phone</label>
+                        <input type="text" id="add-hotel-contact" class="input-field" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="add-hotel-email">Contact Email</label>
+                    <input type="email" id="add-hotel-email" class="input-field" required>
+                </div>
+                <button type="submit" class="btn btn-primary mt-2">Submit Hotel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Hotel Modal -->
+    <div class="modal-overlay" id="modal-edit-hotel">
+        <div class="modal-card">
+            <div class="modal-header">
+                <span class="modal-title">Update Hotel Details</span>
+                <button class="modal-close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="edit-hotel-form">
+                <input type="hidden" id="edit-hotel-id">
+                <div class="form-group">
+                    <label for="edit-hotel-name">Hotel Name</label>
+                    <input type="text" id="edit-hotel-name" class="input-field" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-hotel-location">Location Address</label>
+                    <input type="text" id="edit-hotel-location" class="input-field" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-hotel-city">City</label>
+                    <input type="text" id="edit-hotel-city" class="input-field" required>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="edit-hotel-rating">Rating (0-5)</label>
+                        <input type="number" id="edit-hotel-rating" class="input-field" min="0" max="5" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-hotel-contact">Contact Phone</label>
+                        <input type="text" id="edit-hotel-contact" class="input-field" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="edit-hotel-email">Contact Email</label>
+                    <input type="email" id="edit-hotel-email" class="input-field" required>
+                </div>
+                <button type="submit" class="btn btn-primary mt-2">Apply Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Room Modal -->
+    <div class="modal-overlay" id="modal-add-room">
+        <div class="modal-card">
+            <div class="modal-header">
+                <span class="modal-title">Add Room</span>
+                <button class="modal-close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="add-room-form">
+                <div class="form-group">
+                    <label for="add-room-hotel">Hotel Name</label>
+                    <select id="add-room-hotel" class="input-field" required>
+                        <!-- Dynamic options loaded from hotels API -->
+                    </select>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="add-room-number">Room Number</label>
+                        <input type="number" id="add-room-number" class="input-field" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="add-room-type">Category</label>
+                        <select id="add-room-type" class="input-field" required>
+                            <option value="Standard">Standard</option>
+                            <option value="Deluxe">Deluxe</option>
+                            <option value="Suite">Suite</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="add-room-price">Price / Night (₹)</label>
+                        <input type="number" id="add-room-price" class="input-field" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="add-room-capacity">Capacity</label>
+                        <input type="number" id="add-room-capacity" class="input-field" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="add-room-status">Initial Status</label>
+                    <select id="add-room-status" class="input-field">
+                        <option value="Available">Available</option>
+                        <option value="Booked">Booked</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary mt-2">Submit Room</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Room Modal -->
+    <div class="modal-overlay" id="modal-edit-room">
+        <div class="modal-card">
+            <div class="modal-header">
+                <span class="modal-title">Update Room Details</span>
+                <button class="modal-close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="edit-room-form">
+                <input type="hidden" id="edit-room-id">
+                <div class="form-group">
+                    <label for="edit-room-hotel">Hotel Name</label>
+                    <select id="edit-room-hotel" class="input-field" required>
+                        <!-- Dynamic options -->
+                    </select>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="edit-room-number">Room Number</label>
+                        <input type="number" id="edit-room-number" class="input-field" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-room-type">Category</label>
+                        <select id="edit-room-type" class="input-field" required>
+                            <option value="Standard">Standard</option>
+                            <option value="Deluxe">Deluxe</option>
+                            <option value="Suite">Suite</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="edit-room-price">Price / Night (₹)</label>
+                        <input type="number" id="edit-room-price" class="input-field" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-room-capacity">Capacity</label>
+                        <input type="number" id="edit-room-capacity" class="input-field" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="edit-room-status">Status</label>
+                    <select id="edit-room-status" class="input-field">
+                        <option value="Available">Available</option>
+                        <option value="Booked">Booked</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary mt-2">Apply Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Customer Modal -->
+    <div class="modal-overlay" id="modal-add-customer">
+        <div class="modal-card">
+            <div class="modal-header">
+                <span class="modal-title">Register Customer</span>
+                <button class="modal-close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="add-customer-form">
+                <div class="form-group">
+                    <label for="add-cust-name">Full Name</label>
+                    <input type="text" id="add-cust-name" class="input-field" required>
+                </div>
+                <div class="form-group">
+                    <label for="add-cust-email">Email Address</label>
+                    <input type="email" id="add-cust-email" class="input-field" required>
+                </div>
+                <div class="form-group">
+                    <label for="add-cust-phone">Phone Number</label>
+                    <input type="text" id="add-cust-phone" class="input-field" required>
+                </div>
+                <div class="form-group">
+                    <label for="add-cust-city">City</label>
+                    <input type="text" id="add-cust-city" class="input-field" required>
+                </div>
+                <div class="form-group">
+                    <label for="add-cust-address">Home Address</label>
+                    <input type="text" id="add-cust-address" class="input-field" required>
+                </div>
+                <button type="submit" class="btn btn-primary mt-2">Register traveler</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Customer Modal -->
+    <div class="modal-overlay" id="modal-edit-customer">
+        <div class="modal-card">
+            <div class="modal-header">
+                <span class="modal-title">Update Guest Details</span>
+                <button class="modal-close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="edit-customer-form">
+                <input type="hidden" id="edit-cust-id">
+                <div class="form-group">
+                    <label for="edit-cust-name">Full Name</label>
+                    <input type="text" id="edit-cust-name" class="input-field" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-cust-email">Email Address</label>
+                    <input type="email" id="edit-cust-email" class="input-field" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-cust-phone">Phone Number</label>
+                    <input type="text" id="edit-cust-phone" class="input-field" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-cust-city">City</label>
+                    <input type="text" id="edit-cust-city" class="input-field" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-cust-address">Home Address</label>
+                    <input type="text" id="edit-cust-address" class="input-field" required>
+                </div>
+                <button type="submit" class="btn btn-primary mt-2">Apply Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Booking Modal -->
+    <div class="modal-overlay" id="modal-add-booking">
+        <div class="modal-card">
+            <div class="modal-header">
+                <span class="modal-title">Create New Booking</span>
+                <button class="modal-close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="add-booking-form">
+                <div class="form-group">
+                    <label for="add-book-customer">Customer Guest</label>
+                    <select id="add-book-customer" class="input-field" required>
+                        <!-- Dynamic choices -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="add-book-hotel">Choose Hotel</label>
+                    <select id="add-book-hotel" class="input-field" required>
+                        <!-- Dynamic choices -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="add-book-room">Choose Room</label>
+                    <select id="add-book-room" class="input-field" required>
+                        <option value="">-- Choose Hotel First --</option>
+                    </select>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="add-book-checkin">Check-in</label>
+                        <input type="date" id="add-book-checkin" class="input-field" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="add-book-checkout">Check-out</label>
+                        <input type="date" id="add-book-checkout" class="input-field" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="add-book-status">Booking Status</label>
+                    <select id="add-book-status" class="input-field" required>
+                        <option value="Pending">Pending</option>
+                        <option value="Confirmed">Confirmed</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary mt-2">Save Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Booking Modal -->
+    <div class="modal-overlay" id="modal-edit-booking">
+        <div class="modal-card">
+            <div class="modal-header">
+                <span class="modal-title">Update Booking Info</span>
+                <button class="modal-close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="edit-booking-form">
+                <input type="hidden" id="edit-book-id">
+                <div class="form-group">
+                    <label for="edit-book-customer">Customer Guest</label>
+                    <input type="text" id="edit-book-customer" class="input-field" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-book-hotel">Hotel Name</label>
+                    <input type="text" id="edit-book-hotel" class="input-field" readonly required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-book-room">Room Number</label>
+                    <input type="number" id="edit-book-room" class="input-field" readonly required>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="edit-book-checkin">Check-in</label>
+                        <input type="date" id="edit-book-checkin" class="input-field" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-book-checkout">Check-out</label>
+                        <input type="date" id="edit-book-checkout" class="input-field" required>
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="edit-book-amount">Total Amount (₹)</label>
+                        <input type="number" id="edit-book-amount" class="input-field" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-book-status">Status</label>
+                        <select id="edit-book-status" class="input-field" required>
+                            <option value="Pending">Pending</option>
+                            <option value="Confirmed">Confirmed</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary mt-2">Apply Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Payment Modal -->
+    <div class="modal-overlay" id="modal-add-payment">
+        <div class="modal-card">
+            <div class="modal-header">
+                <span class="modal-title">Record Payment</span>
+                <button class="modal-close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="add-payment-form">
+                <div class="form-group">
+                    <label for="add-pay-booking">Link to Booking</label>
+                    <select id="add-pay-booking" class="input-field" required>
+                        <!-- Dynamic choices -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="add-pay-customer">Guest Name</label>
+                    <input type="text" id="add-pay-customer" class="input-field" readonly required>
+                </div>
+                <div class="form-group">
+                    <label for="add-pay-amount">Amount paid (₹)</label>
+                    <input type="number" id="add-pay-amount" class="input-field" readonly required>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="add-pay-method">Payment Method</label>
+                        <select id="add-pay-method" class="input-field" required>
+                            <option value="UPI">UPI</option>
+                            <option value="Credit Card">Credit Card</option>
+                            <option value="Debit Card">Debit Card</option>
+                            <option value="Net Banking">Net Banking</option>
+                            <option value="Cash">Cash</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="add-pay-status">Status</label>
+                        <select id="add-pay-status" class="input-field" required>
+                            <option value="Success">Success</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Failed">Failed</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary mt-2">Log Payment</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Payment Modal -->
+    <div class="modal-overlay" id="modal-edit-payment">
+        <div class="modal-card">
+            <div class="modal-header">
+                <span class="modal-title">Update Payment Details</span>
+                <button class="modal-close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="edit-payment-form">
+                <input type="hidden" id="edit-pay-id">
+                <div class="form-group">
+                    <label for="edit-pay-booking">Booking ID Reference</label>
+                    <input type="number" id="edit-pay-booking" class="input-field" readonly required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-pay-customer">Guest Name</label>
+                    <input type="text" id="edit-pay-customer" class="input-field" readonly required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-pay-amount">Amount (₹)</label>
+                    <input type="number" id="edit-pay-amount" class="input-field" readonly required>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="edit-pay-method">Payment Method</label>
+                        <select id="edit-pay-method" class="input-field" required>
+                            <option value="UPI">UPI</option>
+                            <option value="Credit Card">Credit Card</option>
+                            <option value="Debit Card">Debit Card</option>
+                            <option value="Net Banking">Net Banking</option>
+                            <option value="Cash">Cash</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-pay-status">Transaction Result</label>
+                        <select id="edit-pay-status" class="input-field" required>
+                            <option value="Success">Success</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Failed">Failed</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary mt-2">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>&copy; 2026 GlowStay. Built using Django, PyMongo, MongoDB Atlas, and modern Javascript.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

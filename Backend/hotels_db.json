@@ -1,0 +1,52 @@
+[
+    {
+        "hotel_id": 101,
+        "hotel_name": "Grand Palace",
+        "location": "MG Road",
+        "city": "Bangalore",
+        "rating": 4.5,
+        "contact": "9876543210",
+        "email": "grand@gmail.com",
+        "_id": "86efc1fb38094ecdb06eb605"
+    },
+    {
+        "hotel_id": 102,
+        "hotel_name": "Hyatt Regency",
+        "location": "Gachibowli",
+        "city": "Hyderabad",
+        "rating": 4.8,
+        "contact": "9988776655",
+        "email": "hyatt.regency@hyatt.com",
+        "_id": "f733703d59324e20b4e04f1c"
+    },
+    {
+        "hotel_id": 103,
+        "hotel_name": "Novotel",
+        "location": "Juhu",
+        "city": "Mumbai",
+        "rating": 4.6,
+        "contact": "9123456789",
+        "email": "novotel.juhu@accor.com",
+        "_id": "b117a781ceee43f3b16efef2"
+    },
+    {
+        "hotel_id": 104,
+        "hotel_name": "Taj Hotel",
+        "location": "Colaba",
+        "city": "Mumbai",
+        "rating": 4.9,
+        "contact": "9223344556",
+        "email": "taj.mumbai@ihcl.com",
+        "_id": "d4a9f8b7c6e5d4c3b2a10001"
+    },
+    {
+        "hotel_id": 105,
+        "hotel_name": "Raaj Residency",
+        "location": "Lakdikapul",
+        "city": "Hyderabad",
+        "rating": 4.2,
+        "contact": "9334455667",
+        "email": "raaj.residency@gmail.com",
+        "_id": "d4a9f8b7c6e5d4c3b2a10002"
+    }
+]

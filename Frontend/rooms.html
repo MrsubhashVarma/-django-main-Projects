@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms Availability | GlowStay</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Backdrop Ambient Blobs -->
+    <div class="blob blob-indigo"></div>
+    <div class="blob blob-violet"></div>
+
+    <!-- Navigation Header -->
+    <header class="app-header">
+        <div class="nav-container">
+            <a href="index.html" class="logo-area">
+                <i class="fas fa-paper-plane logo-icon"></i>
+                <span class="logo-text">GlowStay</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="hotels.html" class="nav-link">Hotels</a>
+                <a href="rooms.html" class="nav-link">Rooms</a>
+                <a href="dashboard.html" class="nav-link">Admin Dashboard</a>
+            </nav>
+            <div id="db-mode-badge" class="status-badge">
+                <span class="status-dot"></span>Checking...
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Body -->
+    <main class="app-body">
+        
+        <div class="page-title-section">
+            <h1>Browse Rooms</h1>
+            <p>Find standard, deluxe, and suite options with transparent prices</p>
+        </div>
+
+        <!-- Filter Panel -->
+        <section class="glass-panel mb-4">
+            <div class="filters-panel">
+                <div class="filter-group">
+                    <label for="filter-hotel">Select Hotel</label>
+                    <select id="filter-hotel" class="input-field">
+                        <option value="">All Hotels</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-type">Room Category</label>
+                    <select id="filter-type" class="input-field">
+                        <option value="">All Categories</option>
+                        <option value="Standard">Standard</option>
+                        <option value="Deluxe">Deluxe</option>
+                        <option value="Suite">Suite</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-capacity">Capacity (Persons)</label>
+                    <select id="filter-capacity" class="input-field">
+                        <option value="">Any Capacity</option>
+                        <option value="1">1+ Person</option>
+                        <option value="2">2+ Persons</option>
+                        <option value="3">3+ Persons</option>
+                        <option value="4">4+ Persons</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rooms List -->
+        <section class="rooms-grid" id="rooms-list">
+            <div class="empty-state">
+                <div class="spinner"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>&copy; 2026 GlowStay. Built using Django, PyMongo, MongoDB Atlas, and modern Javascript.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

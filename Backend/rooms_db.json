@@ -1,0 +1,62 @@
+[
+    {
+        "room_id": 201,
+        "hotel_name": "Grand Palace",
+        "room_number": 301,
+        "room_type": "Deluxe",
+        "price": 3500,
+        "capacity": 2,
+        "status": "Available",
+        "_id": "fdcbfcd5ed8f4b559ef0a741"
+    },
+    {
+        "room_id": 202,
+        "hotel_name": "Grand Palace",
+        "room_number": 302,
+        "room_type": "Suite",
+        "price": 6000,
+        "capacity": 4,
+        "status": "Booked",
+        "_id": "713909e986574652b574177b"
+    },
+    {
+        "room_id": 203,
+        "hotel_name": "Hyatt Regency",
+        "room_number": 101,
+        "room_type": "Deluxe",
+        "price": 4500,
+        "capacity": 2,
+        "status": "Booked",
+        "_id": "6ae2259bd23e4e3faf2400fa"
+    },
+    {
+        "room_id": 204,
+        "hotel_name": "Novotel",
+        "room_number": 505,
+        "room_type": "Standard",
+        "price": 2500,
+        "capacity": 2,
+        "status": "Booked",
+        "_id": "81e68b553e8845e28af980dc"
+    },
+    {
+        "room_id": 205,
+        "hotel_name": "Taj Hotel",
+        "room_number": 1001,
+        "room_type": "Suite",
+        "price": 18000,
+        "capacity": 6,
+        "status": "Available",
+        "_id": "e4a9f8b7c6e5d4c3b2a10001"
+    },
+    {
+        "room_id": 206,
+        "hotel_name": "Raaj Residency",
+        "room_number": 201,
+        "room_type": "Family Room",
+        "price": 7500,
+        "capacity": 5,
+        "status": "Available",
+        "_id": "e4a9f8b7c6e5d4c3b2a10002"
+    }
+]

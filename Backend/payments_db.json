@@ -1,0 +1,29 @@
+[
+    {
+        "payment_id": 7001,
+        "booking_id": 9001,
+        "customer_name": "Rahul Sharma",
+        "amount": 12000,
+        "payment_method": "UPI",
+        "payment_status": "Success",
+        "_id": "d0a7664dd09a4556b6dd21a4"
+    },
+    {
+        "payment_id": 7002,
+        "booking_id": 9002,
+        "customer_name": "Rahul Sharma",
+        "amount": 2500.0,
+        "payment_method": "UPI",
+        "payment_status": "Success",
+        "_id": "7c0fa43b077f4363bef3ccab"
+    },
+    {
+        "payment_id": 7003,
+        "booking_id": 9003,
+        "customer_name": "Priya Patel",
+        "amount": 4500.0,
+        "payment_method": "UPI",
+        "payment_status": "Success",
+        "_id": "5c1a965a784b4637985abdd8"
+    }
+]

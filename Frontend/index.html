@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowStay | Hotel Booking Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Backdrop Ambient Blobs -->
+    <div class="blob blob-indigo"></div>
+    <div class="blob blob-violet"></div>
+
+    <!-- Navigation Header -->
+    <header class="app-header">
+        <div class="nav-container">
+            <a href="index.html" class="logo-area">
+                <i class="fas fa-paper-plane logo-icon"></i>
+                <span class="logo-text">GlowStay</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="hotels.html" class="nav-link">Hotels</a>
+                <a href="rooms.html" class="nav-link">Rooms</a>
+                <a href="dashboard.html" class="nav-link">Admin Dashboard</a>
+            </nav>
+            <div id="db-mode-badge" class="status-badge">
+                <span class="status-dot"></span>Checking...
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Body -->
+    <main class="app-body">
+        
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-text">
+                <h2>Find Your Next <span>Dream Stay</span></h2>
+                <p>Welcome to GlowStay, a high-performance Hotel Booking Management System. Discover top-rated accommodations, verify real-time room availability, make instant bookings, and track booking transactions seamlessly.</p>
+                <div class="hero-buttons">
+                    <a href="hotels.html" class="btn btn-primary">Explore Hotels <i class="fas fa-arrow-right btn-icon"></i></a>
+                    <a href="dashboard.html" class="btn btn-secondary">Admin Console</a>
+                </div>
+            </div>
+            
+            <div class="glass-panel text-center">
+                <h3>Live Platform Stats</h3>
+                <p class="mb-4" style="font-family: var(--font-secondary); font-size: 0.9rem; color: var(--text-muted);">Real-time metrics synced from MongoDB Atlas</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-hotels">-</div>
+                        <div class="stat-label">Hotels</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-rooms">-</div>
+                        <div class="stat-label">Free Rooms</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-bookings">-</div>
+                        <div class="stat-label">Bookings</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-revenue">-</div>
+                        <div class="stat-label">Revenue</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section class="search-bar-container">
+            <div class="glass-panel">
+                <h3 class="mb-4"><i class="fas fa-search" style="color: var(--text-indigo);"></i> Quick Search</h3>
+                <form id="search-form" class="hotel-search-form">
+                    <div class="form-group">
+                        <label for="search-city">Select City</label>
+                        <select id="search-city" class="input-field">
+                            <option value="">All Cities</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="search-rating">Minimum Rating</label>
+                        <select id="search-rating" class="input-field">
+                            <option value="0">Show All Ratings</option>
+                            <option value="4.5">4.5+ Stars</option>
+                            <option value="4.0">4.0+ Stars</option>
+                            <option value="3.5">3.5+ Stars</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>&nbsp;</label>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Search Stay</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Featured Hotels Section -->
+        <section>
+            <div class="page-title-section">
+                <h2>Featured Accommodations</h2>
+                <p>Handpicked luxury stays based on rating and reviews</p>
+            </div>
+            
+            <div class="hotels-grid" id="featured-hotels-list">
+                <!-- Dynamically populated -->
+                <div class="empty-state">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>&copy; 2026 GlowStay. Built using Django, PyMongo, MongoDB Atlas, and modern Javascript.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

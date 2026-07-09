@@ -1,0 +1,20 @@
+[
+    {
+        "customer_id": 501,
+        "full_name": "Rahul Sharma",
+        "email": "rahul@gmail.com",
+        "phone": "9876543210",
+        "city": "Hyderabad",
+        "address": "KPHB Colony",
+        "_id": "d16cc162e2404bae93340a7d"
+    },
+    {
+        "customer_id": 502,
+        "full_name": "Priya Patel",
+        "email": "priya@gmail.com",
+        "phone": "9988776655",
+        "city": "Bangalore",
+        "address": "Indiranagar",
+        "_id": "81bbe0a2ff804a5abd7dce14"
+    }
+]

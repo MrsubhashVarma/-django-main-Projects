@@ -1,0 +1,35 @@
+[
+    {
+        "booking_id": 9001,
+        "customer_name": "Rahul Sharma",
+        "hotel_name": "Grand Palace",
+        "room_number": 302,
+        "check_in": "2026-08-01",
+        "check_out": "2026-08-03",
+        "total_amount": 12000,
+        "booking_status": "Confirmed",
+        "_id": "62919f8f3bd8456f97e0e23d"
+    },
+    {
+        "booking_id": 9002,
+        "customer_name": "Rahul Sharma",
+        "hotel_name": "Novotel",
+        "room_number": 505,
+        "check_in": "2026-07-09",
+        "check_out": "2026-07-10",
+        "total_amount": 2500.0,
+        "booking_status": "Confirmed",
+        "_id": "952ea4431c124ff7bf8ffc14"
+    },
+    {
+        "booking_id": 9003,
+        "customer_name": "Priya Patel",
+        "hotel_name": "Hyatt Regency",
+        "room_number": 101,
+        "check_in": "2026-07-09",
+        "check_out": "2026-07-10",
+        "total_amount": 4500.0,
+        "booking_status": "Confirmed",
+        "_id": "bd1838cd37954cec99f65fef"
+    }
+]

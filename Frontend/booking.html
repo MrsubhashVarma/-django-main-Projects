@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Reservation | GlowStay</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Backdrop Ambient Blobs -->
+    <div class="blob blob-indigo"></div>
+    <div class="blob blob-violet"></div>
+
+    <!-- Navigation Header -->
+    <header class="app-header">
+        <div class="nav-container">
+            <a href="index.html" class="logo-area">
+                <i class="fas fa-paper-plane logo-icon"></i>
+                <span class="logo-text">GlowStay</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="hotels.html" class="nav-link">Hotels</a>
+                <a href="rooms.html" class="nav-link">Rooms</a>
+                <a href="dashboard.html" class="nav-link">Admin Dashboard</a>
+            </nav>
+            <div id="db-mode-badge" class="status-badge">
+                <span class="status-dot"></span>Checking...
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Body -->
+    <main class="app-body">
+        
+        <div class="page-title-section text-center">
+            <h1>Complete Your Booking</h1>
+            <p>Fill in the traveler details and select dates to reserve your room</p>
+        </div>
+
+        <div class="form-page-container">
+            <div class="grid-2-col" style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem;">
+                
+                <!-- Booking Form Panel -->
+                <div class="glass-panel">
+                    <h3 class="mb-4"><i class="fas fa-file-invoice" style="color: var(--text-indigo);"></i> Reservation Form</h3>
+                    
+                    <form id="booking-form">
+                        <div class="form-group">
+                            <label for="b-hotel-name">Hotel Name</label>
+                            <input type="text" id="b-hotel-name" class="input-field" readonly required>
+                        </div>
+                        <div class="form-group">
+                            <label for="b-room-number">Room Number</label>
+                            <input type="number" id="b-room-number" class="input-field" readonly required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="b-customer">Registered Customer</label>
+                            <select id="b-customer" class="input-field">
+                                <option value="">-- Choose Customer --</option>
+                            </select>
+                            <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0.25rem 0;">Or enter a custom name below if not registered:</p>
+                            <input type="text" id="b-customer-name-text" class="input-field" placeholder="Full Name">
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label for="b-check-in">Check-in Date</label>
+                                <input type="date" id="b-check-in" class="input-field" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="b-check-out">Check-out Date</label>
+                                <input type="date" id="b-check-out" class="input-field" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary mt-4" style="width: 100%;">
+                            Proceed to Checkout <i class="fas fa-credit-card btn-icon"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Billing Summary Panel -->
+                <div class="glass-panel" style="display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <h3 class="mb-4"><i class="fas fa-receipt" style="color: var(--text-accent);"></i> Stay Summary</h3>
+                        
+                        <div class="billing-summary">
+                            <div class="billing-row">
+                                <span>Hotel:</span>
+                                <strong id="sum-hotel">Grand Palace</strong>
+                            </div>
+                            <div class="billing-row">
+                                <span>Room:</span>
+                                <strong id="sum-room">Room 301</strong>
+                            </div>
+                            <div class="billing-row">
+                                <span>Price / Night:</span>
+                                <strong id="sum-price">₹0</strong>
+                            </div>
+                            <div class="billing-row">
+                                <span>Nights:</span>
+                                <strong id="sum-nights" style="color: var(--text-indigo)">0 Nights</strong>
+                            </div>
+                            <div class="billing-row total">
+                                <span>Total Amount:</span>
+                                <span id="sum-total">₹0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="font-family: var(--font-secondary); font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; margin-top: 2rem; border-top: 1px dashed rgba(255,255,255,0.08); padding-top: 1rem;">
+                        <p><i class="fas fa-lock" style="color: var(--success); margin-right: 0.25rem;"></i> Confirmed bookings lock the selected room instantly in the MongoDB backend to prevent double-bookings.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>&copy; 2026 GlowStay. Built using Django, PyMongo, MongoDB Atlas, and modern Javascript.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
